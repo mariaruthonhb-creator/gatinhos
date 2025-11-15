@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Universo Raul</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffd700, #ff4444, #44ff44);
+            border-radius: 15px;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .nav-btn {
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            color: white;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .cr7-btn { background: #ff4444; }
+        .cats-btn { background: #44ff44; }
+        .palmeiras-btn { background: #000000; }
+        .quiz-btn { background: #ffd700; color: #333; }
+        .ruth-btn { background: #ff69b4; }
+
+        .section {
+            display: none;
+            padding: 20px;
+            background: white;
+            border-radius: 15px;
+            margin-top: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .active {
+            display: block;
+        }
+
+        .gif-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .gif-item {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .gif-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .cat-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid #44ff44;
+        }
+
+        .hate-section {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .hate-text {
+            font-size: 1.5em;
+            margin: 20px 0;
+            padding: 20px;
+            background: #000;
+            color: white;
+            border-radius: 10px;
+            border: 3px solid #ff4444;
+        }
+
+        .hate-input {
+            width: 100%;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 15px;
+            border: 2px solid #ff4444;
+            border-radius: 10px;
+            font-size: 1.1em;
+            background: #f8f8f8;
+        }
+
+        .hate-button {
+            padding: 12px 30px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        .hate-button:hover {
+            background: #cc3333;
+        }
+
+        .timao {
+            font-size: 2em;
+            color: #ff4444;
+            font-weight: bold;
+            margin-top: 20px;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .quiz-options {
+            display: grid;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .quiz-option {
+            padding: 15px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .quiz-option:hover {
+            background: #e0e0e0;
+        }
+
+        .ruth-message {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #ff69b4;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: none;
+        }
+
+        .back-btn {
+            padding: 10px 20px;
+            background: #666;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .nav-buttons {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Universo magico</h1>
+            <p> arasso</p>
+        </header>
+
+        <div class="nav-buttons">
+            <button class="nav-btn cr7-btn" onclick="showSection('cr7')">🐐CR7</button>
+            <button class="nav-btn cats-btn" onclick="showSection('cats')">animais</button>
+            <button class="nav-btn palmeiras-btn" onclick="showSection('palmeiras')">odio</button>
+            <button class="nav-btn quiz-btn" onclick="showSection('quiz')">perguntas</button>
+            <button class="nav-btn ruth-btn" onclick="showRuthMessage()">Ruth Linda</button>
+        </div>
+
+        <!-- SEÇÃO CR7 -->
+        <div id="cr7" class="section">
+            <h2>🐐 Modo Cristiano Ronaldo Ativado</h2>
+            <p>Porque todo universo precisa de um CR7</p>
+            
+            <div class="gif-grid">
+                <div class="gif-item">
+                    <img src="https://media.tenor.com/hugBEQCx_WsAAAAM/cristiano-ronaldo-meme.gif" alt="CR7 SIUU">
+                </div>
+                <div class="gif-item">
+                    <img src="https://gifdb.com/images/high/cr7-smiling-in-field-45bcptd9suauap1p.gif" alt="CR7 smile">
+                </div>
+                <div class="gif-item">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.t26Ol9TMf0shAjLwHdo8EgHaEE?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="CR7 serious">
+                </div>
+                <div class="gif-item">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.v5lK2AJfUM4VkMpSyjxK5AAAAA?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="CR7 dance">
+                </div>
+            </div>
+            
+            <button class="back-btn" onclick="showSection('home')">← Voltar</button>
+        </div>
+
+        <!-- SEÇÃO GATINHOS -->
+        <div id="cats" class="section">
+            <h2>gatinhos</h2>
+            <p>Porque até o universo precisa de um pouco de caos felino</p>
+            
+            <div class="cat-grid">
+                <div class="cat-item">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.QUQtpXDXDUjbm-aD8M4GUAHaGU?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Gato estranho 1">
+                </div>
+                <div class="cat-item">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.6GXYdF3TYhSSdcYM_BoCAwHaHO?cb=ucfimg2ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Gato estranho 2">
+                </div>
+                <div class="cat-item">
+                    <img src="https://i.pinimg.com/originals/de/1f/ae/de1fae4d77703aa2fb29c91b2e062129.gif" alt="Gato estranho 3">
+                </div>
+                <div class="cat-item">
+                    <img src="https://media1.tenor.com/m/BRfGaN1XKeYAAAAd/cat-kitty.gif" alt="Gato estranho 4">
+                </div>
+            </div>
+            
+            <button class="back-btn" onclick="showSection('home')">← Voltar</button>
+        </div>
+
+        <!-- SEÇÃO PALMEIRAS -->
+        <div id="palmeiras" class="section">
+            <div class="hate-section">
+                <h2>💚 Área do Desabafo Corinthians</h2>
+                <p>KJKJKJKJKJKJKJKJKJKJKJKJKJKJKLLKKKK</p>
+                
+                <div class="hate-text">
+                    🚫 PALMEIRAS NÃO TEM MUNDIAL 🚫<br>
+                    🔥🔥<br>
+                    💀  💀
+                </div>
+                
+                <!-- NOVA ÁREA DE TEXTO PARA ÓDIO -->
+                <div style="margin: 30px 0;">
+                    <h3>🧨 Deixe aqui seu ódio ao Palmeiras:</h3>
+                    <textarea class="hate-input" rows="4" placeholder="Solte toda sua raiva contra o verdão..."></textarea>
+                    <br>
+                    <button class="hate-button" onclick="enviarOdio()">💣 Lançar Ódio</button>
+                </div>
+                
+                <div class="hate-text">
+                    "Aqui o hate é free e o Palmeiras não tem mundial"<br>
+                    - Sun Tzu, provavelmente
+                </div>
+                
+                <div class="timao">
+                    VAI TIMÃO! 
+                </div>
+            </div>
+            
+            <button class="back-btn" onclick="showSection('home')">← Voltar</button>
+        </div>
+
+        <!-- SEÇÃO QUIZ -->
+        <div id="quiz" class="section">
+            <h2>🎯 Preferências do Raul</h2>
+            <p>Quiz completamente científico (mentira)</p>
+            
+            <div class="quiz-question">
+                <h3>RUTH É:</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option" onclick="quizAnswer('crime')"> Crime hediondo</button>
+                    <button class="quiz-option" onclick="quizAnswer('duvida')">LEGAL Depende do dia</button>
+                    <button class="quiz-option" onclick="quizAnswer('delicia')">LINDA</button>
+                </div>
+            </div>
+            
+            <div class="quiz-question">
+                <h3>Dia perfeito inclui:</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option" onclick="quizAnswer('netflix')"> Netflix e preguiça</button>
+                    <button class="quiz-option" onclick="quizAnswer('role')"> Rolê aleatório</button>
+                    <button class="quiz-option" onclick="quizAnswer('game')"> Madrugada gamer</button>
+                </div>
+            </div>
+            
+            <div class="quiz-question">
+                <h3>Animal de estimação ideal:</h3>
+                <div class="quiz-options">
+                    <button class="quiz-option" onclick="quizAnswer('cachorro')">🐕 Cachorro (obviamente)</button>
+                    <button class="quiz-option" onclick="quizAnswer('gato')">🐈 Gato (superior)</button>
+                    <button class="quiz-option" onclick="quizAnswer('exotico')">🦎 Algo exótico</button>
+                </div>
+            </div>
+            
+            <button class="back-btn" onclick="showSection('home')">← Voltar</button>
+        </div>
+
+        <!-- MENSAGENS DA RUTH LINDA -->
+        <div id="ruth-message" class="ruth-message">
+            💖 Ruth Linda aprova isso!
+        </div>
+    </div>
+
+    <script>
+        // Array de mensagens da Ruth Linda
+        const ruthMessages = [
+            "HIIHIHIHIHIHIHIHI!",
+            "HIHHIHIHIHIHIHIHIH",
+            "HHIHIHIHIHIHIHIHIHHI!",
+            "HIHIHIHIHIHIHIHIIIHI",
+            "🌷",
+            "🎀"
+        ];
+
+        function showSection(sectionId) {
+            // Esconde todas as seções
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Mostra a seção selecionada
+            if (sectionId !== 'home') {
+                document.getElementById(sectionId).classList.add('active');
+            }
+        }
+
+        function showRuthMessage() {
+            const ruthElement = document.getElementById('ruth-message');
+            const randomMessage = ruthMessages[Math.floor(Math.random() * ruthMessages.length)];
+            
+            ruthElement.textContent = randomMessage;
+            ruthElement.style.display = 'block';
+            
+            // Some após 3 segundos
+            setTimeout(() => {
+                ruthElement.style.display = 'none';
+            }, 3000);
+        }
+
+        function quizAnswer(answer) {
+            const randomResponse = [
+                "Anotado! 📝",
+                "Interessante... 🤔",
+                "Hmm, bom saber! 💫",
+                "Certíssimo! ✅",
+                " 💖"
+            ][Math.floor(Math.random() * 5)];
+            
+            alert(randomResponse);
+        }
+
+        // Função para o ódio ao Palmeiras
+        function enviarOdio() {
+            const hateInput = document.querySelector('.hate-input');
+            const odio = hateInput.value.trim();
+            
+            if (odio === '') {
+                alert('🚨 Escreva seu ódio primeiro! O Palmeiras não merece AMOR!');
+                return;
+            }
+            
+            const respostas = [
+                'ÓDIO ',
+                'HATE CONFIRMADO! 💣',
+                'HHIHIHIHHIHIHIH',
+                'PALMEIRAS ODIADO COM SUCESSO! 💀',
+                'DESABAFO ACEITO PELA FEDERAÇÃO CORINTHIANA! '
+            ];
+            
+            const respostaAleatoria = respostas[Math.floor(Math.random() * respostas.length)];
+            alert(respostaAleatoria + '\n\nSeu ódio: "' + odio + '"');
+            
+            // Limpa o campo
+            hateInput.value = '';
+        }
+
+        // Inicia na página home
+        showSection('home');
+    </script>
+</body>
+</html>
